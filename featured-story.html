@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How EARIST Students Are Building Tomorrow's Tech Solutions | EARIST-Manila Newsroom</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --paper: #ffffff;
+      --ink: #000000;
+      --muted: #666666;
+      --line: #cccccc;
+      --signal: #cc0000;
+      --signal-light: #ff3333;
+      --signal-deep: #990000;
+      --headline: "Times New Roman", serif;
+      --body: "Arial", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--bg), url('earist.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: #000000;
+      color: #ffffff;
+      padding: 14px 22px;
+      border-bottom: 4px solid var(--signal);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .topbar-inner,
+    .page-wrap,
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: contain;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      background: transparent;
+    }
+
+    .brand {
+      font-family: var(--headline);
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color 0.2s ease;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      color: var(--signal-light);
+      border-bottom-color: var(--signal-light);
+    }
+
+    .page-wrap {
+      padding: 32px 22px 48px;
+    }
+
+    .article-header {
+      background: var(--paper);
+      border: 2px solid var(--signal);
+      border-radius: 8px;
+      padding: 40px;
+      margin-bottom: 32px;
+      box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .article-header h1 {
+      font-family: var(--headline);
+      font-size: 3rem;
+      margin-bottom: 16px;
+      color: var(--ink);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .article-meta {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+
+    .article-content {
+      background: var(--paper);
+      border: 2px solid var(--signal);
+      border-radius: 8px;
+      padding: 40px;
+      margin-bottom: 32px;
+      box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .article-content p {
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .article-image {
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      border-radius: 8px;
+      margin: 20px 0;
+      border: 2px solid var(--signal);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 32px;
+      padding: 12px 24px;
+      background: var(--signal);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: bold;
+      transition: background 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: var(--signal-deep);
+    }
+
+    footer {
+      padding: 32px 22px 40px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.96rem;
+      border-top: 4px solid var(--signal);
+      background: var(--bg);
+    }
+
+    @media (max-width: 860px) {
+      .article-header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-section">
+        <img src="earist.jpg" alt="EARIST Logo" class="logo">
+        <div class="brand">EARIST MANILA</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="read-latest.html">Posts</a></li>
+          <li><a href="explore-more.html">Topics</a></li>
+          <li><a href="#footer">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <a href="index.html" class="back-link">← Back to Homepage</a>
+
+    <article class="article-header">
+      <h1>Philippine Universities Leading Tech Innovation in 2026</h1>
+      <div class="article-meta">
+        <strong>By Jhon Rey Edzel C. Saligan</strong> | Published April 16, 2026 | Education & Technology
+      </div>
+    </article>
+
+    <section class="article-content">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800" alt="Students collaborating on technology projects" class="article-image">
+
+      <p>Philippine higher education institutions are increasingly focusing on technology innovation as the country positions itself as a hub for digital transformation in Southeast Asia. With the government's "Build, Build, Build" program extending into digital infrastructure, universities are playing crucial roles in developing the next generation of tech leaders.</p>
+
+      <p>Recent developments show Philippine students excelling in international competitions. According to reports from the Department of Science and Technology (DOST), Filipino students have won multiple awards in global robotics and AI challenges, with universities receiving increased funding for research and development.</p>
+
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800" alt="Modern university technology lab" class="article-image">
+
+      <p>The Philippine government has launched several initiatives to boost tech education. The DICT's National ICT Competency Program aims to train 1 million digital citizens by 2026, while partnerships with companies like Google and Microsoft provide students with access to cutting-edge tools and platforms.</p>
+
+      <p>Sustainable technology solutions are gaining traction, with universities participating in the Green Technology Challenge. Recent projects have focused on renewable energy systems and smart city applications, addressing real challenges like energy security and urban development.</p>
+
+      <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=800" alt="Renewable energy installation" class="article-image">
+
+      <p>Industry partnerships are crucial for student success. Companies like PLDT, Globe, and local startups regularly collaborate with universities for internships and joint research projects. This hands-on approach ensures graduates are job-ready and contributes to the Philippines' growing tech ecosystem.</p>
+
+      <p>As the country faces challenges like the digital divide and brain drain, educational institutions continue to adapt. Online learning platforms and hybrid education models are becoming standard, ensuring accessibility for students across the archipelago.</p>
+
+      <p>The future looks promising as Philippine universities align their curricula with industry needs, preparing students to lead in emerging fields like artificial intelligence, cybersecurity, and digital innovation.</p>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <p>&copy; 2026 EARIST-Manila Newsroom. All rights reserved.</p>
+    <p>Eulogio "Amang" Rodriguez Institute of Science and Technology</p>
+    <p><small>Curated and managed by Jhon Rey Edzel C. Saligan of CT2A. Reporting campus and public-interest stories with editorial clarity.</small></p>
+  </footer>
+</body>
+</html>

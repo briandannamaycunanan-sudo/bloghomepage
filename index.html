@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EARIST-Manila Newsroom | Campus Tech Headlines</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --paper: #ffffff;
+      --ink: #000000;
+      --muted: #666666;
+      --line: #cccccc;
+      --signal: #cc0000;
+      --signal-light: #ff3333;
+      --signal-deep: #990000;
+      --headline: "Times New Roman", serif;
+      --body: "Arial", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--bg), url('earist.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: #000000;
+      color: #ffffff;
+      padding: 14px 22px;
+      border-bottom: 4px solid var(--signal);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .topbar-inner,
+    .page-wrap,
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: contain;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      background: transparent;
+    }
+
+    .brand {
+      font-family: var(--headline);
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color 0.2s ease;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      color: var(--signal-light);
+      border-bottom-color: var(--signal-light);
+    }
+
+    marquee {
+      background: var(--signal);
+      color: #fff;
+      font-weight: bold;
+      padding: 14px 0;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .page-wrap {
+      padding: 32px 22px 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+      align-items: start;
+    }
+
+    .hero-right {
+      display: grid;
+      gap: 20px;
+    }
+
+    .lead-story,
+    .sidebar-card,
+    .recent-posts,
+    .section-card,
+    .issue-card,
+    .stream-card,
+    .featured-highlight {
+      background: var(--paper);
+      border: 2px solid var(--signal);
+      border-radius: 8px;
+      box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lead-story:hover,
+    .sidebar-card:hover,
+    .issue-card:hover,
+    .stream-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.5);
+      border-color: var(--signal-light);
+    }
+
+    .lead-story {
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lead-story::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 12px;
+      background: linear-gradient(90deg, var(--signal) 0%, var(--signal-light) 100%);
+    }
+
+    .kicker,
+    .card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: var(--signal-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      color: var(--signal-light);
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 18px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--headline);
+      line-height: 1.05;
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 4vw, 4.5rem);
+      margin-bottom: 16px;
+      max-width: 100%;
+      color: var(--ink);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .lead-story p,
+    .section-card p,
+    .sidebar-card p,
+    .issue-card p,
+    .stream-card p,
+    .featured-highlight p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .cta-buttons {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--signal);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: background 0.2s ease, transform 0.2s ease;
+      border: 2px solid var(--signal);
+      cursor: pointer;
+    }
+
+    .cta-button:hover {
+      background: var(--signal-deep);
+      border-color: var(--signal-deep);
+      transform: translateY(-2px);
+    }
+
+    .cta-button.outline {
+      background: transparent;
+      color: var(--signal);
+      border: 2px solid var(--signal);
+    }
+
+    .cta-button.outline:hover {
+      background: var(--signal);
+      color: #fff;
+    }
+
+    .sidebar-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .sidebar-card {
+      padding: 24px;
+    }
+
+    .sidebar-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .featured-highlight {
+      padding: 28px;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, rgba(204, 0, 0, 0.12) 0%, transparent 100%);
+      border-left: 4px solid var(--signal);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .featured-highlight img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .featured-highlight .content {
+      flex: 1;
+    }
+
+    .featured-highlight h2 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+
+    .recent-posts {
+      padding: 32px;
+    }
+
+    .recent-posts h2,
+    .sections h2 {
+      font-size: 1.8rem;
+      margin-bottom: 28px;
+      color: var(--ink);
+    }
+
+    .recent-posts ul {
+      margin: 0;
+      padding-left: 24px;
+    }
+
+    .recent-posts li {
+      margin-bottom: 18px;
+      line-height: 1.7;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+
+    .recent-posts li::marker {
+      color: var(--signal);
+      font-weight: bold;
+    }
+
+    .sections {
+      display: grid;
+      gap: 20px;
+    }
+
+    .section-card {
+      padding: 26px;
+    }
+
+    .section-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+      color: var(--ink);
+    }
+
+    .issues-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    .issue-card {
+      padding: 26px;
+    }
+
+    .issue-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      font-family: var(--headline);
+      color: var(--ink);
+    }
+
+    .section-streams {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .stream-card {
+      padding: 24px;
+    }
+
+    .stream-card h3 {
+      font-family: var(--headline);
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+      color: var(--ink);
+    }
+
+    footer {
+      padding: 32px 22px 40px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.96rem;
+      border-top: 4px solid var(--signal);
+      background: var(--bg);
+    }
+
+    footer p {
+      margin: 8px 0;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .content-grid,
+      .issues-board,
+      .section-streams {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        max-width: none;
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-section">
+        <img src="earist.jpg" alt="EARIST Logo" class="logo">
+        <div class="brand">EARIST MANILA</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#recent-posts">Posts</a></li>
+          <li><a href="#issues">Topics</a></li>
+          <li><a href="#coverage">Philippine Issues</a></li>
+          <li><a href="#footer">Contact</a></li>
+          <li><a href="#footer">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <marquee behavior="scroll" direction="left" scrollamount="14">
+    Latest News & Current Events | Campus Headlines | Tech Innovations | Student Achievements | Research Breakthroughs
+  </marquee>
+
+  <main class="page-wrap" id="top">
+    <section class="hero-grid">
+      <article class="lead-story">
+        <span class="kicker">Featured</span>
+        <div class="hero-tagline">Latest News | Public Stories That Matter | Fast Updates | Sharp Commentary | Community Voices</div>
+        <h1>Ideas You’ll Think About Later</h1>
+        <p>
+          EARIST-Manila Newsroom brings campus life, research breakthroughs, and current events together in a polished editorial feed.
+          From policy shifts and student innovation to community stories and technology trends, this homepage mirrors the rhythm of a modern news desk.
+          Read the latest campus headlines, issue-driven analysis, and quick updates that matter to students, faculty, and the broader public.
+        </p>
+        <div class="cta-buttons">
+          <a href="read-latest.html" class="cta-button">Read Latest</a>
+          <a href="explore-more.html" class="cta-button outline">Explore Topics</a>
+        </div>
+      </article>
+
+      <div class="hero-right">
+        <div class="sidebar-stack">
+          <aside class="sidebar-card">
+            <span class="card-tag">About This Blog</span>
+            <h3>Student voices & innovation stories</h3>
+            <p>
+              From cutting-edge research to entrepreneurial ventures, discover how EARIST students and faculty 
+              are shaping the future of technology in the Philippines. Our publication covers everything from 
+              breakthrough discoveries in our labs to the startup journeys of our graduates who are now leading 
+              tech companies across the globe.
+            </p>
+          </aside>
+
+          <aside class="sidebar-card">
+            <span class="card-tag">Updated Weekly</span>
+            <h3>Fresh perspectives on tech & science</h3>
+            <p>
+              New articles every week covering breakthroughs, campus events, career insights, and industry trends 
+              that matter to engineers and tech enthusiasts. Don't miss our exclusive interviews with industry leaders 
+              and in-depth coverage of major tech conferences where EARIST students and faculty present their work.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-highlight">
+      <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=800" alt="Philippine tech innovation">
+      <div class="content">
+        <span class="card-tag">Spotlight</span>
+        <h2>Philippine Universities Leading Tech Innovation in 2026</h2>
+        <p>
+          Philippine higher education institutions are driving technological advancement across Southeast Asia.
+          From AI-powered solutions to sustainable energy systems, universities are preparing the next generation
+          of innovators through industry partnerships and cutting-edge research programs.
+        </p>
+        <div class="cta-buttons">
+          <a href="featured-story.html" class="cta-button">Featured Story</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <article class="recent-posts" id="recent-posts">
+        <h2>Recent Posts</h2>
+        <ul>
+          <li><strong>Cost of Living Watch:</strong> Inflation, food prices, and transport fares shaping daily household budgets for students and families.</li>
+          <li><strong>Jobs and Wages Briefing:</strong> Employment quality, salaries, and the push for more stable work in the technology and education sectors.</li>
+          <li><strong>Climate Alert:</strong> Flooding, heat, storms, and disaster readiness across vulnerable communities and campus neighborhoods.</li>
+          <li><strong>Governance Check:</strong> Transparency, accountability, and leadership decisions at EARIST-Manila and in the wider public sector.</li>
+          <li><strong>Digital Pilipinas:</strong> Misinformation, online safety, and the role of technology in civic life and campus discourse.</li>
+        </ul>
+      </article>
+
+      <section class="sections" id="sections">
+        <h2>Inside the Blog</h2>
+
+        <article class="section-card">
+          <span class="card-tag">People and Policy</span>
+          <h3>Everyday issues behind campus decisions</h3>
+          <p>
+            Stories about how leadership, academic policy, and campus governance affect students, staff, and research priorities.
+          </p>
+        </article>
+
+        <article class="section-card">
+          <span class="card-tag">Public Voice</span>
+          <h3>Commentary rooted in campus concerns</h3>
+          <p>
+            Opinion pieces, analysis, and guest columns that connect campus life with broader social and civic issues.
+          </p>
+        </article>
+
+        <article class="section-card">
+          <span class="card-tag">Community Life</span>
+          <h3>Human stories behind the campus headlines</h3>
+          <p>
+            Features on student groups, local projects, community partnerships, and the people shaping life at EARIST-Manila.
+          </p>
+        </article>
+      </section>
+    </section>
+
+    <section id="issues">
+      <div class="sections">
+        <h2>Key Issues</h2>
+      </div>
+      <div class="issues-board">
+        <article class="issue-card">
+          <span class="card-tag">Cost of Living</span>
+          <h3>Prices, food security, and household pressure</h3>
+          <p>
+            Rising costs for food, transport, and utilities shape daily life for students and families across the region.
+          </p>
+        </article>
+
+        <article class="issue-card">
+          <span class="card-tag">Governance & Accountability</span>
+          <h3>Transparency, policy, and campus leadership</h3>
+          <p>
+            Coverage of decision-making, resource allocation, and the systems that shape trust in institutions.
+          </p>
+        </article>
+
+        <article class="issue-card">
+          <span class="card-tag">Jobs & Wages</span>
+          <h3>Work quality, pay, and career readiness</h3>
+          <p>
+            Focused reporting on skills, internships, employment trends, and pathways from study to professional life.
+          </p>
+        </article>
+
+        <article class="issue-card">
+          <span class="card-tag">Poverty & Hunger</span>
+          <h3>Social support and unequal opportunity</h3>
+          <p>
+            Stories that explore access to financial aid, education, food security, and support systems for vulnerable students.
+          </p>
+        </article>
+
+        <article class="issue-card">
+          <span class="card-tag">Climate & Disasters</span>
+          <h3>Resilience, weather, and campus preparedness</h3>
+          <p>
+            Reporting on climate impacts, disaster readiness, campus adaptation, and environmental research.
+          </p>
+        </article>
+
+        <article class="issue-card">
+          <span class="card-tag">Digital Life</span>
+          <h3>Online safety, misinformation, and tech access</h3>
+          <p>
+            Coverage of social media, digital learning, cybersecurity, and how students navigate the online world.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="coverage">
+      <div class="sections">
+        <h2>Philippine Issues</h2>
+      </div>
+      <div class="section-streams">
+        <article class="stream-card">
+          <span class="card-tag">Transport & Infrastructure</span>
+          <h3>Mobility, roads, rail, and public service delivery</h3>
+          <p>
+            Commuting, traffic, infrastructure funding, and the delivery of reliable public services affect campus access and city life.
+          </p>
+        </article>
+
+        <article class="stream-card">
+          <span class="card-tag">Education</span>
+          <h3>Learning gaps, school quality, and student futures</h3>
+          <p>
+            Coverage of classroom resources, curriculum quality, academic recovery, and support for learners at every level.
+          </p>
+        </article>
+
+        <article class="stream-card">
+          <span class="card-tag">Health</span>
+          <h3>Hospitals, vaccines, mental health, and access to care</h3>
+          <p>
+            Stories on local health services, medical access, wellness programs, and the support systems that keep communities healthy.
+          </p>
+        </article>
+
+        <article class="stream-card">
+          <span class="card-tag">Agriculture & Food</span>
+          <h3>Farm livelihoods, supply chains, and food stability</h3>
+          <p>
+            Reporting on food prices, supply chains, farming communities, and how agriculture shapes affordability and nutrition.
+          </p>
+        </article>
+
+        <article class="stream-card">
+          <span class="card-tag">Public Safety</span>
+          <h3>Crime, justice, and community trust</h3>
+          <p>
+            Coverage of safety, law enforcement, justice systems, and the balance between security and civil rights.
+          </p>
+        </article>
+
+        <article class="stream-card">
+          <span class="card-tag">Housing & Urban Life</span>
+          <h3>Shelter, utilities, and livable communities</h3>
+          <p>
+            Rent, utilities, urban planning, and the quality of life in cities and campus neighborhoods.
+          </p>
+        </article>
+
+        <article class="stream-card">
+          <span class="card-tag">National Security</span>
+          <h3>Territory, sovereignty, and strategic priorities</h3>
+          <p>
+            National defense, territorial concerns, and policy debates that shape the country’s long-term stability.
+          </p>
+        </article>
+
+        <article class="stream-card">
+          <span class="card-tag">OFWs & Migration</span>
+          <h3>Remittances, labor, and lives abroad</h3>
+          <p>
+            Stories on overseas workers, family remittances, and the social impact of migration.
+          </p>
+        </article>
+
+        <article class="stream-card">
+          <span class="card-tag">Youth & Civic Life</span>
+          <h3>Participation, voice, and the next generation</h3>
+          <p>
+            Young people, student organizing, civic engagement, and the role of youth in shaping public life.
+          </p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer">
+    <p>&copy; 2026 EARIST-Manila Newsroom. All rights reserved.</p>
+    <p>Eulogio "Amang" Rodriguez Institute of Science and Technology</p>
+    <p><small>Curated and managed by Jhon Rey Edzel C. Saligan of CT2A. Reporting campus and public-interest stories with editorial clarity.</small></p>
+  </footer>
+</body>
+</html>

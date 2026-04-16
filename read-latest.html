@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recent Posts | EARIST-Manila Newsroom</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --paper: #ffffff;
+      --ink: #000000;
+      --muted: #666666;
+      --line: #cccccc;
+      --signal: #cc0000;
+      --signal-light: #ff3333;
+      --signal-deep: #990000;
+      --headline: "Times New Roman", serif;
+      --body: "Arial", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--bg), url('earist.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: #000000;
+      color: #ffffff;
+      padding: 14px 22px;
+      border-bottom: 4px solid var(--signal);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .topbar-inner,
+    .page-wrap,
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: contain;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      background: transparent;
+    }
+
+    .brand {
+      font-family: var(--headline);
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color 0.2s ease;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      color: var(--signal-light);
+      border-bottom-color: var(--signal-light);
+    }
+
+    .page-wrap {
+      padding: 32px 22px 48px;
+    }
+
+    .posts-grid {
+      display: grid;
+      gap: 32px;
+    }
+
+    .post-card {
+      background: var(--paper);
+      border: 2px solid var(--signal);
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.5);
+      border-color: var(--signal-light);
+    }
+
+    .post-card h2 {
+      font-family: var(--headline);
+      font-size: 2rem;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    .post-meta {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .post-card p {
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .post-image {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      border-radius: 8px;
+      margin: 20px 0;
+      border: 2px solid var(--signal);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 32px;
+      padding: 12px 24px;
+      background: var(--signal);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: bold;
+      transition: background 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: var(--signal-deep);
+    }
+
+    footer {
+      padding: 32px 22px 40px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.96rem;
+      border-top: 4px solid var(--signal);
+      background: var(--bg);
+    }
+
+    @media (max-width: 860px) {
+      .post-card h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-section">
+        <img src="earist.jpg" alt="EARIST Logo" class="logo">
+        <div class="brand">EARIST MANILA</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="read-latest.html">Posts</a></li>
+          <li><a href="explore-more.html">Topics</a></li>
+          <li><a href="#footer">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <a href="index.html" class="back-link">← Back to Homepage</a>
+
+    <section class="posts-grid">
+      <article class="post-card">
+        <h2>Cost of Living Watch: Inflation, food prices, and transport fares shaping daily household budgets</h2>
+        <div class="post-meta">
+          <strong>By Campus Economics Team</strong> | April 15, 2026 | Economics
+        </div>
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800" alt="Market scene showing rising food prices" class="post-image">
+        <p>The Philippine Statistics Authority (PSA) reports inflation at 4.2% for the first quarter of 2026, with food and transportation costs driving household expenses higher. Rice prices have increased 8% in major markets, while public transportation fares have risen by an average of ₱2 per trip.</p>
+        <p>Students and young professionals are particularly affected, with dormitory rents up 12% and cafeteria meals becoming more expensive. Economic analysts warn that rising living costs could impact education enrollment rates as families prioritize basic needs over higher education expenses.</p>
+        <p>Local governments are responding with subsidized student transport passes and community feeding programs. However, economists argue that long-term solutions require reforms in agricultural supply chains and energy pricing policies.</p>
+      </article>
+
+      <article class="post-card">
+        <h2>Jobs and Wages Briefing: Employment quality, salaries, and the push for more stable work</h2>
+        <div class="post-meta">
+          <strong>By Labor Watch Desk</strong> | April 14, 2026 | Labor Market
+        </div>
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800" alt="Young professionals in tech industry" class="post-image">
+        <p>The Department of Labor and Employment (DOLE) reports unemployment at 4.1% for Q1 2026, with underemployment affecting 15% of the workforce. Tech sector entry-level salaries have grown 8%, but contract work without benefits remains prevalent among young professionals.</p>
+        <p>Recent graduates face challenges in securing permanent positions, with many experiencing multiple short-term contracts. The gig economy continues to expand, creating uncertainty for workers seeking stable careers with benefits.</p>
+        <p>Labor groups are advocating for stronger protections for young workers, including mandatory benefits for contract employees and expanded skills training. The DOLE has launched initiatives to improve employment quality in the technology sector.</p>
+      </article>
+
+      <article class="post-card">
+        <h2>Climate Alert: Flooding, heat, storms, and disaster readiness across vulnerable communities</h2>
+        <div class="post-meta">
+          <strong>By Environment Desk</strong> | April 13, 2026 | Climate
+        </div>
+        <img src="https://images.unsplash.com/photo-1547683905-f686c993aae5?w=800" alt="Flooded streets in Manila after recent rains" class="post-image">
+        <p>PAGASA reports that recent heavy rains have caused flash flooding in 12 barangays across Metro Manila, displacing over 2,000 families and damaging infrastructure. Climate experts warn that these extreme weather events are becoming more frequent due to changing climate patterns.</p>
+        <p>Educational institutions and communities have been affected, with several schools experiencing water damage and classes disrupted. Environmental science students are participating in community-based initiatives to develop early warning systems and improve local drainage infrastructure.</p>
+        <p>The national government has increased funding for climate adaptation projects, but environmental advocates argue that comprehensive urban planning and stronger international climate cooperation are needed to address the root causes of vulnerability.</p>
+      </article>
+
+      <article class="post-card">
+        <h2>Governance Check: Corruption, accountability, and trust in public institutions</h2>
+        <div class="post-meta">
+          <strong>By Governance Watch</strong> | April 12, 2026 | Politics
+        </div>
+        <img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=800" alt="Public officials in discussion" class="post-image">
+        <p>Recent surveys by Pulse Asia and SWS show public trust in government institutions at historic lows, with only 28% of Filipinos expressing confidence in the executive branch. Corruption allegations continue to dominate news headlines, impacting infrastructure projects and social services delivery.</p>
+        <p>Political science researchers note that young people are particularly disillusioned with governance. Civil society organizations are pushing for greater transparency through open data initiatives and citizen monitoring of government contracts.</p>
+        <p>Anti-corruption agencies like the Ombudsman report increased investigative activity, but governance experts argue that systemic institutional reforms are needed beyond individual accountability measures. The role of independent media and civil society remains crucial in maintaining democratic oversight.</p>
+      </article>
+
+      <article class="post-card">
+        <h2>Digital Pilipinas: Misinformation, online safety, and the role of technology in civic life</h2>
+        <div class="post-meta">
+          <strong>By Digital Rights Team</strong> | April 11, 2026 | Technology
+        </div>
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800" alt="Students learning about digital literacy" class="post-image">
+        <p>The digital landscape continues to evolve rapidly, with misinformation campaigns affecting elections and social cohesion. Recent studies by the Reuters Institute show that 60% of Filipinos encounter fake news weekly, with young people most vulnerable to online manipulation.</p>
+        <p>The Department of Information and Communications Technology (DICT) has launched the National ICT Competency Program, including digital literacy workshops and fact-checking initiatives. Universities are participating in these programs, developing platforms that help users verify information and protect online privacy.</p>
+        <p>Regulators are considering new laws to address platform accountability, but digital rights experts emphasize the importance of media literacy education and critical thinking in building digital resilience across Filipino society.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <p>&copy; 2026 EARIST-Manila Newsroom. All rights reserved.</p>
+    <p>Eulogio "Amang" Rodriguez Institute of Science and Technology</p>
+    <p><small>Curated and managed by Jhon Rey Edzel C. Saligan of CT2A. Reporting campus and public-interest stories with editorial clarity.</small></p>
+  </footer>
+</body>
+</html>

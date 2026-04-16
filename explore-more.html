@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philippine Issues | EARIST-Manila Newsroom</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --paper: #ffffff;
+      --ink: #000000;
+      --muted: #666666;
+      --line: #cccccc;
+      --signal: #cc0000;
+      --signal-light: #ff3333;
+      --signal-deep: #990000;
+      --headline: "Times New Roman", serif;
+      --body: "Arial", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--bg), url('earist.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: #000000;
+      color: #ffffff;
+      padding: 14px 22px;
+      border-bottom: 4px solid var(--signal);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .topbar-inner,
+    .page-wrap,
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: contain;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      background: transparent;
+    }
+
+    .brand {
+      font-family: var(--headline);
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color 0.2s ease;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      color: var(--signal-light);
+      border-bottom-color: var(--signal-light);
+    }
+
+    .page-wrap {
+      padding: 32px 22px 48px;
+    }
+
+    .issues-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 32px;
+    }
+
+    .issue-card {
+      background: var(--paper);
+      border: 2px solid var(--signal);
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .issue-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.5);
+      border-color: var(--signal-light);
+    }
+
+    .issue-card h2 {
+      font-family: var(--headline);
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    .issue-meta {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .issue-card p {
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .issue-image {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      border-radius: 8px;
+      margin: 20px 0;
+      border: 2px solid var(--signal);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 32px;
+      padding: 12px 24px;
+      background: var(--signal);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: bold;
+      transition: background 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: var(--signal-deep);
+    }
+
+    footer {
+      padding: 32px 22px 40px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.96rem;
+      border-top: 4px solid var(--signal);
+      background: var(--bg);
+    }
+
+    @media (max-width: 860px) {
+      .issues-grid {
+        grid-template-columns: 1fr;
+      }
+      .issue-card h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-section">
+        <img src="earist.jpg" alt="EARIST Logo" class="logo">
+        <div class="brand">EARIST MANILA</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="read-latest.html">Posts</a></li>
+          <li><a href="explore-more.html">Topics</a></li>
+          <li><a href="#footer">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <a href="index.html" class="back-link">← Back to Homepage</a>
+
+    <section class="issues-grid">
+      <article class="issue-card">
+        <h2>Transport & Infrastructure</h2>
+        <div class="issue-meta">Mobility, roads, rail, and public service delivery</div>
+        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800" alt="Traffic congestion in Manila" class="issue-image">
+        <p>Commuting costs, traffic congestion, and inadequate public transport continue to burden Filipino families, with daily travel expenses consuming up to 20% of household income in urban areas. The lack of reliable rail systems and poorly maintained roads exacerbate these challenges.</p>
+        <p>Recent government initiatives include the expansion of the MRT and LRT systems, but corruption allegations and construction delays have slowed progress. Engineering students and professionals are proposing innovative solutions, including AI-powered traffic management systems and electric vehicle infrastructure development.</p>
+        <p>Community advocates argue that transportation reform must prioritize accessibility for all citizens, including those with disabilities and low-income families who rely on public transit.</p>
+      </article>
+
+      <article class="issue-card">
+        <h2>Education</h2>
+        <div class="issue-meta">Learning gaps, school quality, and student futures</div>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800" alt="Students in classroom" class="issue-image">
+        <p>Despite progress in enrollment rates, Philippine education faces significant challenges including overcrowded classrooms, outdated curricula, and the digital divide. Learning recovery from pandemic disruptions remains incomplete, with millions of students falling behind.</p>
+        <p>Universities and educational institutions are leading innovation efforts, developing online learning platforms and teacher training programs. However, rural schools continue to struggle with basic infrastructure, including electricity and internet access.</p>
+        <p>Educators and policymakers debate the balance between traditional academics and skills training for the modern workforce, with calls for greater investment in STEM education and vocational programs.</p>
+      </article>
+
+      <article class="issue-card">
+        <h2>Health</h2>
+        <div class="issue-meta">Hospitals, vaccines, mental health, and access to care</div>
+        <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=800" alt="Medical professionals at work" class="issue-image">
+        <p>The Philippine healthcare system grapples with insufficient funding, brain drain of medical professionals, and unequal access to services. Rural communities often lack basic medical facilities, while urban hospitals face overcrowding and resource shortages.</p>
+        <p>Mental health services remain underdeveloped, with stigma and lack of trained professionals creating barriers to care. Nursing and medical technology programs across universities are working to address these gaps through community outreach and telemedicine initiatives.</p>
+        <p>Universal healthcare remains a goal, but implementation challenges include corruption in procurement and the need for stronger primary care systems.</p>
+      </article>
+
+      <article class="issue-card">
+        <h2>Agriculture & Food</h2>
+        <div class="issue-meta">Farm livelihoods, supply chains, and food stability</div>
+        <img src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?w=800" alt="Farmers working in fields" class="issue-image">
+        <p>Food security remains precarious as climate change affects crop yields and supply chain disruptions drive up prices. Small farmers struggle with high input costs, limited access to credit, and vulnerability to natural disasters.</p>
+        <p>Agricultural engineering programs across universities are developing innovative solutions including drought-resistant crop varieties and smart irrigation systems. However, policy challenges include land reform delays and inadequate support for fisherfolk and indigenous communities.</p>
+        <p>The push for food sovereignty emphasizes local production and sustainable farming practices, but requires coordinated action across government agencies and private sector partners.</p>
+      </article>
+
+      <article class="issue-card">
+        <h2>Public Safety</h2>
+        <div class="issue-meta">Crime, justice, and community trust</div>
+        <img src="https://images.unsplash.com/photo-1582139329536-e7284fece509?w=800" alt="Police officers on patrol" class="issue-image">
+        <p>Crime rates vary across regions, but public safety concerns include drug-related violence, cybercrime, and corruption in law enforcement. The justice system faces backlogs and questions about fairness and accessibility.</p>
+        <p>Community policing initiatives and restorative justice programs show promise, but require sustained funding and training. Criminology programs across universities contribute through research on crime prevention and victim support services.</p>
+        <p>Building trust between citizens and authorities remains a key challenge, with calls for transparency, accountability, and community involvement in safety planning.</p>
+      </article>
+
+      <article class="issue-card">
+        <h2>Housing & Urban Life</h2>
+        <div class="issue-meta">Shelter, utilities, and livable communities</div>
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800" alt="Urban housing developments" class="issue-image">
+        <p>Rapid urbanization has created housing shortages and informal settlements, with millions living in substandard conditions. Access to clean water, reliable electricity, and sanitation remains uneven across communities.</p>
+        <p>Architecture and urban planning programs across universities are designing affordable housing solutions and sustainable community developments. However, land use conflicts and regulatory hurdles complicate implementation.</p>
+        <p>The vision of livable cities includes green spaces, efficient public transport, and inclusive development that benefits all residents regardless of income level.</p>
+      </article>
+
+      <article class="issue-card">
+        <h2>National Security</h2>
+        <div class="issue-meta">Territory, sovereignty, and strategic priorities</div>
+        <img src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=800" alt="Military personnel" class="issue-image">
+        <p>Territorial disputes in the South China Sea and concerns about national sovereignty shape defense policy and international relations. Internal security challenges include terrorism, insurgency, and transnational crime.</p>
+        <p>International relations programs across universities provide analysis of these complex issues, emphasizing diplomatic solutions and regional cooperation. Defense modernization efforts continue, but budget constraints and procurement controversies create challenges.</p>
+        <p>Civil-military relations and the role of the armed forces in development activities remain topics of public debate.</p>
+      </article>
+
+      <article class="issue-card">
+        <h2>OFWs & Migration</h2>
+        <div class="issue-meta">Overseas workers, remittances, and protection abroad</div>
+        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=800" alt="Overseas Filipino workers" class="issue-image">
+        <p>Overseas Filipino workers send billions in remittances annually, supporting the economy but creating family separation and protection challenges. Labor rights abuses and inadequate consular services affect migrant welfare.</p>
+        <p>Migration studies programs across universities document these experiences and advocate for better protections. Pre-departure training and reintegration programs aim to support workers throughout their migration journey.</p>
+        <p>The government continues to expand bilateral labor agreements while addressing the social costs of migration on families and communities.</p>
+      </article>
+
+      <article class="issue-card">
+        <h2>Youth & Civic Life</h2>
+        <div class="issue-meta">Participation, voice, and the next generation</div>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800" alt="Young people in civic activities" class="issue-image">
+        <p>Young Filipinos are increasingly engaged in civic life through social media, youth organizations, and political activism. However, voter suppression, limited political education, and generational divides create barriers to participation.</p>
+        <p>Student governments and youth advocacy groups across universities lead initiatives for campus democracy and community service. Digital platforms have amplified youth voices, but also introduced challenges like online harassment and misinformation.</p>
+        <p>The future of democracy depends on empowering young people with education, platforms for expression, and meaningful opportunities to shape policy and governance.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <p>&copy; 2026 EARIST-Manila Newsroom. All rights reserved.</p>
+    <p>Eulogio "Amang" Rodriguez Institute of Science and Technology</p>
+    <p><small>Curated and managed by Jhon Rey Edzel C. Saligan of CT2A. Reporting campus and public-interest stories with editorial clarity.</small></p>
+  </footer>
+</body>
+</html>
